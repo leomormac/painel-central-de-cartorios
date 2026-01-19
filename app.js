@@ -136,29 +136,124 @@ function render(){
   }
 
   // gráfico top 10
-  const metricEl = document.getElementById("metricSelect");
-  const metric = metricEl?.value || "sent";
+ // gráfico top 10 (ESTILO "PROGRESSO": Unidades como fundo + Sentenças cobrindo)
+const metricEl = document.getElementById("metricSelect");
+const metric = metricEl?.value || "sent";
 
-  const top = [...rows].sort((a,b)=> (b[metric] - a[metric])).slice(0,10);
-  const labels = top.map(x=>x.municipio);
-  const values = top.map(x=>x[metric]);
+const top = [...rows].sort((a,b)=> (b[metric] - a[metric])).slice(0,10);
 
-  const ctx = document.getElementById("chart");
-  if (ctx && window.Chart) {
-    if(chart) chart.destroy();
-    chart = new Chart(ctx, {
-      type: "bar",
-      data: {
-        labels,
-        datasets: [{ label: metric === "sent" ? "Sentenciados" : "Unidades", data: values }]
+const labels   = top.map(x => x.municipio);
+const sentVals = top.map(x => Number(x.sent) || 0);
+const uniVals  = top.map(x => Number(x.unidades) || 0);
+
+const ctx = document.getElementById("chart");
+if (ctx && window.Chart) {
+  if (chart) chart.destroy();
+
+  chart = new Chart(ctx, {
+    data: {
+      labels,
+      datasets: [
+        // ✅ BARRA FUNDO: Unidades (full)
+        {
+          type: "bar",
+          label: "Unidades",
+          data: uniVals,
+          backgroundColor: "rgba(45, 212, 190, 0.5)", // fundo mais leve
+          borderWidth: 0,
+          borderRadius: 18,
+          borderSkipped: false,
+
+          // sobreposição
+          stack: "overlay",
+          order: 2,
+          categoryPercentage: 0.9,
+          barPercentage: 1.0
+        },
+
+        // ✅ BARRA "PROGRESSO": Sentenças cobrindo
+        {
+          type: "bar",
+          label: "Sentenças",
+          data: sentVals,
+          backgroundColor: "rgb(0, 102, 255)", // preenchimento
+          borderWidth: 0,
+          borderRadius: 18,
+          borderSkipped: false,
+
+          // sobreposição (mesma stack)
+          stack: "overlay",
+          order: 3,
+          categoryPercentage: 0.9,
+          barPercentage: 0.72 // menor pra aparecer por cima como preenchimento
+        },
+
+        // ✅ LINHA: Sentenças (mais fina)
+        {
+          type: "line",
+          label: "",
+          data: sentVals,
+          borderColor: "#e11d48",
+          tension: 0.35,
+          borderWidth: 2,          // 👈 mais fina
+          pointRadius: 7,
+          pointHoverRadius: 8,
+          pointBackgroundColor: "#ff0026",
+          pointBorderWidth: 0,
+          fill: false,
+          order: 1
+        },
+
+        // ✅ LINHA: Unidades (mais fina)
+        {
+          type: "line",
+          label: "",
+          data: uniVals,
+          borderColor: "#ef4444",
+          tension: 0.35,
+          borderWidth: 2,          // 👈 mais fina
+          pointRadius: 7,
+          pointHoverRadius: 8,
+          pointBackgroundColor: "#ff0026",
+          pointBorderWidth: 0,
+          fill: false,
+          order: 1
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: {
+          position: "top",
+          labels: {
+            usePointStyle: true,
+            boxWidth: 10,
+            padding: 18,
+            filter: (item) => item.text === "Sentenças" || item.text === "Unidades"
+          }
+        },
+        tooltip: { mode: "index", intersect: false }
       },
-      options: {
-        responsive:true,
-        maintainAspectRatio:false,
-        plugins:{ legend:{ display:false } }
+      interaction: { mode: "index", intersect: false },
+      scales: {
+        x: {
+          // ❌ NÃO empilha, senão soma (não é o que você quer)
+          stacked: false,
+          grid: { display: false }
+        },
+        y: {
+          stacked: false,
+          beginAtZero: true,
+          grid: { color: "rgba(0,0,0,0.12)" }
+        }
       }
-    });
-  }
+    }
+  });
+}
+
+
 
   // 🔥 ZOOM NO MAPA CONFORME FILTROS
   zoomToSelectedMunicipios();
@@ -541,4 +636,91 @@ window.addEventListener("load", () => {
       if (upd) upd.textContent = "Não foi possível carregar os dados.";
     });
 });
+
+async function gerarRelatorioPDF() {
+  try {
+    if (!window.html2canvas || !window.jspdf) {
+      alert("Bibliotecas do PDF não carregaram (html2canvas / jsPDF).");
+      return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+
+    // Elementos que vão pro PDF (na ordem)
+    const blocks = [
+      { id: "pdf-kpis",  title: "Indicadores" },
+      { id: "pdf-mapa",  title: "Mapa" },
+      { id: "pdf-top10", title: "Top 10" },
+      { id: "pdf-tabela",title: "Tabela" },
+    ];
+
+    // Cabeçalho
+    const now = new Date();
+    const dataHora = now.toLocaleString("pt-BR");
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(14);
+    pdf.text("DREG - Central de Cartórios | Relatório", 14, 16);
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(10);
+    pdf.text(`Gerado em: ${dataHora}`, 14, 22);
+
+    let y = 28;
+
+    for (let i = 0; i < blocks.length; i++) {
+      const { id, title } = blocks[i];
+      const el = document.getElementById(id);
+
+      if (!el) {
+        console.warn(`[PDF] Não achei o elemento #${id}`);
+        continue;
+      }
+
+      // título do bloco
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(11);
+      pdf.text(title, 14, y);
+      y += 4;
+
+      // renderiza o bloco como imagem
+      const canvas = await html2canvas(el, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: "#ffffff",
+        scrollX: 0,
+        scrollY: -window.scrollY
+      });
+
+      const imgData = canvas.toDataURL("image/png");
+
+      // Calcula tamanho pra caber no A4
+      const pageWidth = 210;         // mm
+      const margin = 14;             // mm
+      const usableWidth = pageWidth - margin * 2;
+
+      const imgWidth = usableWidth;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      // quebra de página se não couber
+      if (y + imgHeight > 287) { // ~altura útil A4
+        pdf.addPage();
+        y = 16;
+      }
+
+      pdf.addImage(imgData, "PNG", margin, y, imgWidth, imgHeight);
+      y += imgHeight + 8;
+    }
+
+    pdf.save(`Relatorio_DREG_${now.toISOString().slice(0,10)}.pdf`);
+  } catch (err) {
+    console.error(err);
+    alert("Erro ao gerar PDF. Veja o console (F12).");
+  }
+}
+
+document.getElementById("btnPdf")
+  ?.addEventListener("click", gerarRelatorioPDF);
+
 

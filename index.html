@@ -86,7 +86,7 @@
       </header>
 
       <!-- KPI ROW -->
-      <section class="kpis">
+      <section class="kpis" id="pdf-kpis">
         <div class="kpi-card">
           <div class="kpi-label">Unidades trabalhadas</div>
           <div class="kpi-value" id="kpi_unidades">—</div>
@@ -103,7 +103,7 @@
         <div class="kpi-card kpi-split">
           <div class="kpi-left">
             <div class="kpi-label">Municípios</div>
-            <div class="kpi-value" id="kpi_municipios"></div>
+            <div class="kpi-value" id="kpi_municipios">—</div>
             <div class="kpi-foot">Aderiram ao programa</div>
           </div>
 
@@ -141,7 +141,7 @@
       <section class="grid">
 
        <!-- MAPA (linha 1 - largura toda) -->
-<div class="panel map-panel">
+<div class="panel map-panel" id= "pdf-mapa">
   <div class="panel-head">
     <div>
       <div class="panel-title">Mapa</div>
@@ -172,7 +172,7 @@
 
 
         <!-- TABELA (linha 2 - direita) -->
-        <div class="panel table-panel">
+        <div class="panel table-panel" id="pdf-tabela">
           <div class="panel-head">
             <div>
               <div class="panel-title">Tabela</div>
@@ -232,7 +232,7 @@
         </div>
 
         <!-- GRÁFICO (linha 2 - esquerda) -->
-        <div class="panel chart-panel">
+        <div class="panel chart-panel" id="pdf-grafico">
           <div class="panel-head">
             <div>
               <div class="panel-title">Top 10</div>
@@ -301,5 +301,8 @@
 
 
   <script src="./app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
 </body>
 </html>
