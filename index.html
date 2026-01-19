@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DREG - Central de Cartórios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+  <img 
+    src="img/Superintendência de Patrimônio Imobiliário - SEAD.png" 
+    alt="Casa Legal" 
+    class="brand-logo"
+  />
+</div>
+  
+
+
+      <nav class="nav">
+        <button class="nav-item active">
+          <span class="dot"></span> Painel
+        </button>
+        <button class="nav-item" id="btnRelatorios">
+          <span class="dot"></span> Relatórios
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="tiny">Atualização</div>
+        <div class="sub" id="updated">Carregando…</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- GOV BAR -->
+      <div class="govbar">
+        <div class="gov-stripes">
+          <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span>
+        </div>
+
+        <div class="gov-inner">
+          <div class="gov-left">
+            <!-- ✅ LOGO DO GOVERNO (coloque o arquivo em: ./assets/logo-govpi.png) -->
+            <img class="gov-logo" src="img/casalegal.png" alt="Governo do Piauí" />
+
+            <div class="gov-text">
+              <div class="gov-title">DREG - Central de Cartórios</div>
+              <div class="gov-sub">Painel de Sentenciados</div>
+            </div>
+          </div>
+
+          <div class="gov-right">
+            <div class="pill" id="statusPill">● Online</div>
+            <button class="btn" id="refreshBtn">Atualizar</button>
+          </div>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <div>
+          <h1>Sentenciados por Município</h1>
+          <div class="sub">Visão geral de unidades trabalhadas e sentenciadas</div>
+        </div>
+
+        <!-- ✅ removi os mini-kpis daqui (foram para o card de Municípios) -->
+        <div class="top-actions"></div>
+      </header>
+
+      <!-- KPI ROW -->
+      <section class="kpis">
+        <div class="kpi-card">
+          <div class="kpi-label">Unidades trabalhadas</div>
+          <div class="kpi-value" id="kpi_unidades">—</div>
+          <div class="kpi-foot">Em todo território estadual</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Total sentenciados</div>
+          <div class="kpi-value" id="kpi_sentenciados">—</div>
+          <div class="kpi-foot">Em todo território estadual</div>
+        </div>
+
+        <!-- ✅ CARD “onde a seta aponta”: agora com os dois números (Municípios + Mun. sentenciados) -->
+        <div class="kpi-card kpi-split">
+          <div class="kpi-left">
+            <div class="kpi-label">Municípios</div>
+            <div class="kpi-value" id="kpi_municipios"></div>
+            <div class="kpi-foot">Aderiram ao programa</div>
+          </div>
+
+          <div class="kpi-miniwrap">
+            <div class="kpi-mini">
+              <span class="mk-label"></span>
+              <span class="mk-value" id="kpi_municipios_small"></span>
+            </div>
+
+            <div class="kpi-mini">
+              <span class="mk-label"></span>
+              <span class="mk-value" id="kpi_munsent_small"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-card highlight">
+          <div class="kpi-label">Municípios sentenciados</div>
+          <div class="kpi-value" id="kpi_munsent">—</div>
+          <div class="kpi-foot">Sentenciados</div>
+
+          <div class="progress-wrap">
+            <div class="progress">
+              <div class="progress-bar" id="progressBar" style="width:0%"></div>
+            </div>
+            <div class="progress-meta">
+              <span class="sub" id="progressTxt">0%</span>
+              <span class="sub">100%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT GRID -->
+      <section class="grid">
+
+       <!-- MAPA (linha 1 - largura toda) -->
+<div class="panel map-panel">
+  <div class="panel-head">
+    <div>
+      <div class="panel-title">Mapa</div>
+      <div class="sub">Distribuição territorial</div>
+    </div>
+
+    <!-- ✅ FILTRO ESCALA DE CORES -->
+    <div class="panel-actions map-filters">
+      <select id="colorMode" class="select">
+        <option value="status">Sentenciados</option>
+        <option value="scale">Escala</option>
+      </select>
+
+      <select id="colorMetric" class="select">
+        <option value="sent">Métrica: Sentenciados</option>
+        <option value="unidades">Métrica: Unidades</option>
+      </select>
+
+      <button class="btn" id="clearColorsBtn" type="button">Limpar</button>
+    </div>
+  </div>
+
+  <div class="panel-body">
+    <div id="map"></div>
+  </div>
+</div>
+
+
+
+        <!-- TABELA (linha 2 - direita) -->
+        <div class="panel table-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Tabela</div>
+              <div class="sub">Filtro e ordenação</div>
+            </div>
+            <div class="panel-actions">
+
+  <!-- ✅ 1) MULTISELECT (lista suspensa + busca + múltiplos + limpar) -->
+  <div class="ms" id="msMunicipios">
+    <button type="button" class="ms-btn" id="msBtn">
+      <span id="msBtnText">Selecionar municípios…</span>
+      <i class="bi bi-chevron-down"></i>
+    </button>
+
+    <div class="ms-pop" id="msPop">
+      <div class="ms-top">
+        <i class="bi bi-search"></i>
+        <input id="msQuery" class="ms-input" placeholder="Digite para buscar…" />
+        <button type="button" class="ms-clear" id="msClear" title="Limpar seleção">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="ms-list" id="msList"></div>
+    </div>
+
+  </div>
+
+  <!-- ✅ 2) BUSCA EXATA (1 por vez) - só aplica quando der ENTER -->
+  
+
+  <select id="sortSelect" class="select">
+    <option value="sent_desc">Sentenciados ↓</option>
+    <option value="sent_asc">Sentenciados ↑</option>
+    <option value="un_desc">Unidades ↓</option>
+    <option value="un_asc">Unidades ↑</option>
+    <option value="az">A → Z</option>
+  </select>
+
+</div>
+
+          </div>
+
+          <div class="panel-body table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Município</th>
+                  <th class="num">Unidades</th>
+                  <th class="num">Sentenciados</th>
+                  <th class="num">% Sent.</th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- GRÁFICO (linha 2 - esquerda) -->
+        <div class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Top 10</div>
+              <div class="sub">Ranking por município</div>
+            </div>
+            <div class="panel-actions">
+              <select id="metricSelect" class="select">
+                <option value="sent">Sentenciados</option>
+                <option value="unidades">Unidades</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-body">
+            <canvas id="chart"></canvas>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL RELATÓRIOS -->
+<div class="modal-backdrop" id="modalRelatorios">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2>Relatórios</h2>
+        <p class="sub">Exportação e análises</p>
+      </div>
+      <button class="modal-close" id="closeRelatorios" type="button">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="report-grid">
+        <button class="report-card" id="btnPdf">
+  <i class="bi bi-file-earmark-pdf-fill report-icon"></i>
+  <div>
+    <strong>Relatório em PDF</strong>
+    <small>Mapa + tabela consolidada</small>
+  </div>
+</button>
+
+
+       <button class="report-card" id="btnExcel">
+  <i class="bi bi-file-earmark-excel-fill report-icon"></i>
+  <div>
+    <strong>Planilha Excel</strong>
+    <small>Dados completos por município</small>
+  </div>
+</button>
+
+
+        <button class="report-card" id="btnResumo">
+  <i class="bi bi-clipboard-data-fill report-icon"></i>
+  <div>
+    <strong>Resumo Executivo</strong>
+    <small>KPIs + municípios sentenciados</small>
+  </div>
+</button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <script src="./app.js"></script>
+</body>
+</html>

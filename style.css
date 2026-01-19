@@ -1,0 +1,813 @@
+:root{
+  --bg:#ffff;
+  --panel:#ffff;
+  --panel2:#224288;
+  --text:#00010;
+  --muted:#00000;
+  --stroke: rgba(4, 2, 2, 0.1);
+
+  --accent:#c8e700;
+  --accent2:#5af474;
+  --good:#2230c5;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  background:
+    radial-gradient(1000px 600px at 15% -10%, rgb(255, 255, 255), transparent 55%),
+    radial-gradient(900px 520px at 90% 0%, rgb(255, 255, 255), transparent 55%),
+    var(--p);
+  color:var(--);
+}
+
+.app{
+  display:grid;
+  grid-template-columns: 270px 1fr;
+  min-height:100vh;
+}
+
+.sidebar{
+  border-right:1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), transparent 25%), var(--panel2);
+  padding:18px;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:10px 10px 14px;
+  border-bottom:1px solid var(--stroke);
+  margin-bottom:14px;
+}
+
+.brand-only-logo{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.brand-logo{
+  width: 200px;          /* 🔥 tamanho ideal */
+  height: 160px;
+  object-fit: contain;
+  background: none;
+  padding: 0;
+  border-radius: 12px;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,.35));
+}
+
+
+.brand-title{font-weight:800}
+.brand-sub{color:var(--muted);font-size:12px}
+
+.nav{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.nav-item{
+  width:100%;
+  text-align:left;
+  border:1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0);
+  color:var(--panel);
+  padding:10px 12px;
+  border-radius:14px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-item .dot{
+  width:10px;height:10px;border-radius:999px;
+  background: rgb(255, 255, 255);
+}
+.nav-item.active{
+  background: linear-gradient(135deg, rgba(76,201,240,.16), rgba(124,58,237,.14));
+  border-color: rgba(255,255,255,.14);
+}
+.nav-item.active .dot{background: var(--accent)}
+
+.sidebar-foot{
+  position:absolute;
+  bottom:18px; left:18px; right:18px;
+  border:1px solid var(--stroke);
+  background: rgba(243, 243, 243, 0.982);
+  border-radius:16px;
+  padding:12px;
+}
+.tiny{color:var(--muted);font-size:11px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:12px}
+
+.main{padding:22px 22px 28px}
+.topbar{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:16px;
+}
+h1{margin:0;font-size:22px;letter-spacing:.2px}
+.top-actions{display:flex;gap:10px;align-items:center}
+
+.pill{
+  border:1px solid rgba(250, 250, 250, 0.3);
+  background: rgba(101, 227, 191, 0.859);
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:12px;
+  color:#f8f8f8;
+}
+
+.btn{
+  border:1px solid rgba(250, 250, 250, 0.3);
+  background: rgba(101, 227, 191, 0.859);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:14px;
+  cursor:pointer;
+}
+.btn:hover{background: rgba(128, 172, 255, 0.449)}
+
+.kpis{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.kpi-card{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), transparent 30%), var(--panel);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+  padding:14px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.35);
+  min-height:112px;
+}
+.kpi-card.highlight{
+  border-color: rgba(76,201,240,.25);
+  background:
+    radial-gradient(600px 260px at 10% 0%, rgba(76,201,240,.16), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,.04), transparent 30%),
+    var(--panel);
+}
+
+.kpi-label{color:var(--);font-size:20px;margin-bottom:8px}
+.kpi-value{font-size:26px;font-weight:800;letter-spacing:.3px}
+.kpi-foot{color:var(--muted);font-size:11px;margin-top:8px}
+
+.progress-wrap{margin-top:12px}
+.progress{
+  height:10px;border-radius:999px;
+  background: rgba(255,255,255,.08);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.10);
+}
+.progress-bar{
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+.progress-meta{display:flex;justify-content:space-between;margin-top:8px}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 420px; /* mapa + tabela */
+  grid-auto-rows: auto;
+  gap: 16px;
+  align-items: stretch;
+}
+
+
+/* Mapa fica na esquerda (linha 1) */
+.map-panel{
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+/* Tabela fica na direita e ocupa as duas linhas */
+.table-panel{
+  grid-column: 2 / 3;
+  grid-row: 1 / 3; /* pega linha 1 e 2 */
+}
+
+/* Gráfico fica na esquerda, abaixo do mapa */
+.chart-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-panel .panel-body {
+  flex: 1;
+  min-height: 260px;   /* 🔥 garante espaço real */
+  position: relative;
+}
+
+
+.chart-panel canvas{
+  width: 100% !important;
+  height: 100% !important; /* 🔥 faz o gráfico preencher */
+}
+
+
+/* altura do mapa */
+#map{
+  height: 420px;
+  width: 100%;
+  border-radius: 14px;
+  overflow:hidden;
+  background:#fff;
+}
+
+
+.panel{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), transparent 30%), var(--panel);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px;
+  border-bottom:1px solid var(--stroke);
+}
+.panel-title{font-weight:800}
+.panel-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+
+.input, .select{
+  background: rgba(242, 0, 0, 0.03);
+  border:1px solid var(--stroke);
+  color:var(--text);
+  height: 38px;                /* ✅ altura fixa */
+  padding: 0 12px;             /* ✅ centraliza vertical */
+  border-radius:14px;
+  outline:none;
+  font-family:inherit;
+  font-size:12px;
+  display:inline-flex;         /* ✅ ajuda no alinhamento */
+  align-items:center;
+  line-height: 38px;           /* ✅ alinha texto */
+}
+
+.select{
+  cursor:pointer;
+}
+
+.panel-body{padding:14px}
+.table-wrap{padding:0}
+table{width:100%;border-collapse:collapse}
+th,td{
+  padding:11px 12px;
+  border-bottom:1px solid rgba(0, 0, 2, 0.267);
+  font-size:12px;
+}
+th{color:var(--muted);text-align:left;font-weight:700}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+.grid{
+  display:grid;
+  grid-template-columns: 1.4fr 0.7fr; /* gráfico maior, tabela mais estreita */
+  gap:12px;
+}
+
+
+/* =========================
+   GOV + TECH BLEND
+   ========================= */
+
+.govbar{
+  border:1px solid var(--stroke);
+  background:
+    radial-gradient(700px 260px at 15% 0%, rgba(76,201,240,.14), transparent 55%),
+    radial-gradient(700px 260px at 85% 0%, rgba(124,58,237,.12), transparent 55%),
+    rgba(255,255,255,.02);
+  border-radius:18px;
+  overflow:hidden;
+  margin-bottom:14px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.35);
+}
+
+.gov-stripes{
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  height:8px;
+}
+.gov-stripes .s1{background:#0b1097;} /* azul gov */
+.gov-stripes .s2{background:#FFD500;} /* amarelo */
+.gov-stripes .s3{background:#ff0000;} /* vermelho */
+.gov-stripes .s4{background:#56A134;} /* verde */
+
+.gov-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 14px 14px 14px;
+}
+
+.gov-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.gov-mark{
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background: linear-gradient(135deg, rgba(11,16,151,.25), rgba(76,201,240,.12));
+  font-weight:800;
+  letter-spacing:.3px;
+}
+
+.gov-title{
+  font-weight:800;
+  line-height:1.1;
+}
+
+.gov-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:2px;
+}
+
+.gov-right{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* Topbar mais “produto” */
+.topbar{
+  border:1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255,255,255,.03), transparent 35%);
+  border-radius:18px;
+  padding:14px;
+  margin-bottom:12px;
+}
+
+.top-actions{display:flex;gap:10px;align-items:center}
+
+.mini-kpi{
+  border:1px solid var(--stroke);
+  background: rgba(255,255,255,.02);
+  border-radius:14px;
+  padding:10px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:140px;
+  text-align:right;
+}
+.mk-label{color:var(--muted);font-size:11px}
+.mk-value{font-weight:800;font-size:16px}
+
+/* Cards com “neon edge” leve */
+.kpi-card, .panel{
+  position:relative;
+}
+.kpi-card::before, .panel::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:18px;
+  padding:1px;
+  background: linear-gradient(135deg, rgba(76,201,240,.25), rgba(16, 26, 138, 0), rgba(255,213,0,.12));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events:none;
+  opacity:.55;
+}
+
+/* Melhor leitura na tabela */
+tbody tr:hover{
+  background: rgba(255,255,255,.03);
+}
+
+/* Sidebar com toque gov */
+.logo{
+  background: linear-gradient(135deg, rgba(11,16,151,.28), rgba(76,201,240,.18));
+}
+.nav-item.active{
+  background: linear-gradient(135deg, rgba(11,16,151,.16), rgba(76,201,240,.12), rgba(255,213,0,.08));
+}
+
+.panel.chart-panel {
+  padding-left: 20px;
+}
+
+.map-panel {
+  grid-column: 1 / -0; /* ocupa parte da tela */
+   height: 620px;
+  width: 100%;
+}
+
+.map-panel .panel-body {
+  height: 420px;   /* 🔥 altura fixa do mapa */
+  position: relative;
+}
+
+#map{
+  background: #fff;           /* fundo branco enquanto carrega */
+  height: 520px;
+  width: 100%;
+  border-radius: 14px;
+}
+
+.map-legend{
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(0,0,0,.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+  color: #111827;
+  font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  min-width: 190px;
+}
+
+.legend-title{
+  font-weight: 800;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.legend-item{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.legend-swatch{
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+}
+.gov-logo{
+  height: 130px;
+  width: auto;
+  margin-right: 10px;
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,.35));
+}
+
+.kpi-split{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 14px;
+}
+
+.kpi-miniwrap{
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.kpi-mini{
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  text-align: right;
+  min-width: 140px;
+}
+
+.kpi-mini .mk-label{
+  display:block;
+  font-size: 11px;
+  opacity: .8;
+}
+
+.kpi-mini .mk-value{
+  display:block;
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.gov-text .gov-title{
+  font-size: 35px;      /* 🔥 maior */
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.gov-text .gov-sub{
+  font-size: 25px;      /* 🔥 maior */
+  opacity: .85;
+  margin-top: 4px;
+}
+
+/* ===== MODAL RELATÓRIOS ===== */
+.modal-backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(249, 249, 249, 0.363);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-backdrop.show{
+  display: flex;
+}
+
+.modal{
+  width: 520px;
+  max-width: 90%;
+  background: linear-gradient(180deg,#f8f9fa,#ffffff);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgb(0, 0, 0);
+  overflow: hidden;
+}
+
+.modal-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 22px;
+  border-bottom: 1px solid rgb(255, 255, 255);
+}
+
+.modal-head h2{
+  margin: 0;
+  font-size: 20px;
+}
+
+.modal-head .sub{ margin:4px 0 0; opacity:.8; color:#cbd5ff; }
+
+.modal-close{
+  background: none;
+  border: none;
+  color: #030000;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.modal-body{
+  padding: 22px;
+}
+
+.report-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.report-card{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(203, 203, 203, 0.292);
+  border: 1px solid rgba(0, 0, 0, 0);
+  color: #000000fa;
+  cursor: pointer;
+  transition: all .2s ease;
+  text-align: left;
+}
+
+.report-card span{
+  font-size: 26px;
+}
+
+.report-card:hover{
+  background: rgba(0, 47, 255, 0.104);
+  transform: translateY(-2px);
+}
+
+.report-icon{
+  font-size: 28px;
+  color: #60a5fa; /* azul institucional */
+  min-width: 32px;
+}
+
+#btnPdf .report-icon{
+  color: #ef4444; /* vermelho PDF */
+}
+
+#btnExcel .report-icon{
+  color: #22c55e; /* verde Excel */
+}
+
+#btnResumo .report-icon{
+  color: #f59e0b; /* amarelo resumo */
+}
+
+.modal-head h2{
+  color: #000003;
+}
+
+.modal-head .sub{
+  color: #000000;
+}
+
+/* ===== MULTISELECT MUNICÍPIOS ===== */
+.ms{ position:relative; min-width: 280px; }
+.ms-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background: rgba(242, 0, 0, 0.03);
+  border:1px solid var(--stroke);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius:14px;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:12px;
+}
+.ms-btn i{ opacity:.75; }
+
+.ms-pop{
+  position:absolute;
+  top: calc(100% + 8px);
+  left:0;
+  width: 360px;
+  max-width: 52vw;
+  background: #fff;
+  border:1px solid rgba(0,0,0,.12);
+  border-radius:14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.22);
+  padding:10px;
+  z-index: 9999;
+  display:none;
+}
+.ms.open .ms-pop{ display:block; }
+
+.ms-top{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  border:1px solid rgba(0,0,0,.08);
+  border-radius:12px;
+  background: rgba(0,0,0,.02);
+  margin-bottom:10px;
+}
+.ms-top i{ opacity:.7; }
+.ms-input{
+  border:none;
+  outline:none;
+  background:transparent;
+  width:100%;
+  font-family:inherit;
+  font-size:12px;
+}
+.ms-clear{
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  opacity:.7;
+}
+.ms-clear:hover{ opacity:1; }
+
+.ms-list{
+  max-height: 260px;
+  overflow:auto;
+  border-radius:12px;
+  border:1px solid rgba(0,0,0,.06);
+}
+.ms-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  cursor:pointer;
+  font-size:12px;
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+.ms-item:last-child{ border-bottom:none; }
+.ms-item:hover{ background: rgba(0,0,0,.03); }
+.ms-item input{ transform: scale(1.05); }
+
+.ms-tags{
+  margin-top:8px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.ms-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid rgba(0,0,0,.12);
+  background: rgba(0,0,0,.03);
+  font-size:12px;
+}
+.ms-tag button{
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  opacity:.7;
+}
+.ms-tag button:hover{ opacity:1; }
+
+/* ===== Alinhamento dos filtros da Tabela ===== */
+.table-panel .panel-head{
+  align-items: center;
+}
+
+.table-panel .panel-actions{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+/* mesma altura e alinhamento geral */
+.table-panel .panel-actions .input,
+.table-panel .panel-actions .select,
+.table-panel .panel-actions .ms-btn{
+  height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* largura controlada (pra não estourar) */
+#msMunicipios{ min-width: 260px; }
+#search{ width: 220px; }
+
+/* garante que o botão do multiselect fique igual ao input/select */
+.ms-btn{
+  width: 260px;
+}
+
+/* dropdown do multiselect sempre “por cima” */
+.ms-pop{ z-index: 99999; }
+
+/* ===== FIX: alinhamento dos filtros na Tabela ===== */
+.table-panel .panel-head{
+  align-items: center !important;
+}
+
+.table-panel .panel-actions{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  flex-wrap:nowrap !important;
+}
+
+/* multiselect alinhado como input/select */
+.table-panel .ms{
+  display:flex !important;
+  align-items:center !important;
+}
+
+.table-panel .ms-btn{
+  height: 38px !important;
+  padding: 0 12px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  line-height: 38px !important;
+  border-radius:14px !important;
+}
+
+/* larguras (ajuste aqui se quiser) */
+.table-panel #msMunicipios{ min-width: 260px !important; }
+.table-panel #search{ width: 220px !important; }
+
+/* ===== Ranking no mapa ===== */
+.rank-icon { pointer-events: none; }
+
+.rank-badge{
+  background: rgba(255, 255, 255, 0);
+  border: 1.4px solid #00000000;
+  border-radius: 10px;
+  padding: 6px 9px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.20);
+  font-family: Montserrat, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  min-width: 28px;
+  text-align: center;
+}
+
+.hidden{ display:none !important; }
